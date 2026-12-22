@@ -15,10 +15,10 @@ It checks PHP, Node.js, nginx, MySQL, MariaDB, PostgreSQL, Redis, Python, Larave
 
 1. Open PowerShell in the folder where you want to keep the widget, for example `D:\Projects\personal`. In File Explorer, open that folder, type `powershell` in the address bar and press Enter.
 
-2. Clone the repository, replacing `<repository-url>` with its address:
+2. Clone the repository
 
    ```powershell
-   git clone "<repository-url>" vuln-widget
+   git clone https://github.com/JCs3lma/vuln-widget.git
    cd vuln-widget
    ```
 
