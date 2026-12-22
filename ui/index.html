@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Project versions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Project versions</h1>
+  <span id="summary"></span>
+  <nav>
+    <button id="refresh" title="Check now" aria-label="Check now"><svg viewBox="0 0 16 16"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-4M13.5 1.5V5H10"/></svg></button>
+    <button id="pin" title="Keep on top of other windows" aria-label="Keep on top"><svg viewBox="0 0 16 16"><path d="M5.5 2h5M6.5 2v4L4 9h8L9.500 6V2M8 9v5"/></svg></button>
+    <button id="gear" title="Settings" aria-label="Settings"><svg viewBox="0 0 16 16"><path d="M2 4.500h7M13 4.500h1M2 11.500h1M7 11.500h7"/><circle cx="11" cy="4.500" r="2"/><circle cx="5" cy="11.500" r="2"/></svg></button>
+    <button id="hide" title="Hide to tray" aria-label="Hide to tray"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </nav>
+</header>
+
+<main id="list">
+  <table>
+    <colgroup><col class="c-project"><col class="c-spec"><col class="c-current"><col class="c-target"><col></colgroup>
+    <thead><tr><th>Project</th><th>Spec</th><th>Current</th><th>Target</th><th>Vulnerability</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="empty" hidden></p>
+</main>
+
+<main id="settings" hidden>
+  <section>
+    <h2>Folders to scan</h2>
+    <ul id="roots"></ul>
+    <button id="add-root" class="text">Add folder</button>
+  </section>
+  <section>
+    <h2>Projects <span id="project-count"></span></h2>
+    <input id="project-filter" type="search" placeholder="Filter projects" aria-label="Filter projects">
+    <ul id="projects"></ul>
+  </section>
+  <section>
+    <h2>Widget</h2>
+    <label><input type="checkbox" data-key="onlyAction"> Show only versions that need action</label>
+    <label><input type="checkbox" data-key="notify"> Notify me about new vulnerabilities</label>
+    <label><input type="checkbox" data-key="openAtLogin"> Start with Windows</label>
+    <label class="line">Check every <input type="number" min="1" max="168" data-key="refreshHours"> hours</label>
+    <label class="line">Background <input type="range" min="30" max="100" data-key="opacity"></label>
+  </section>
+  <section>
+    <h2>Folder names to skip</h2>
+    <textarea id="ignore" rows="4" spellcheck="false" aria-label="Folder names to skip, one per line"></textarea>
+    <p class="hint">One per line. * matches anything.</p>
+  </section>
+</main>
+
+<footer><span id="status"></span><span id="undo" role="status" hidden><span id="undo-text"></span> <button id="undo-button">Undo</button></span></footer>
+<script src="app.js"></script>
+</body>
+</html>

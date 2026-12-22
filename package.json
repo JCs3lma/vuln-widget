@@ -1,0 +1,17 @@
+{
+  "name": "vuln-widget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop widget listing outdated and vulnerable versions across local projects",
+  "main": "main.js",
+  "scripts": {
+    "postinstall": "install-electron",
+    "start": "electron .",
+    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/shortcut.ps1",
+    "test": "node --test",
+    "scan": "node lib/cli.js"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}
